@@ -3,17 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的导航页</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>我的导航</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #4361ee;
-            --secondary: #3f37c9;
-            --light: #f8f9fa;
-            --dark: #212529;
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --secondary: #ec4899;
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-card-hover: rgba(51, 65, 85, 0.8);
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: rgba(99, 102, 241, 0.2);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
             --radius: 16px;
-            --transition: all 0.3s ease;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-dark: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --bg-card-hover: rgba(255, 255, 255, 0.9);
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: rgba(99, 102, 241, 0.15);
+            --shadow: 0 8px 32px rgba(99, 102, 241, 0.15);
         }
 
         * {
@@ -23,363 +38,639 @@
         }
 
         body {
-            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            background-attachment: fixed;
-            color: var(--light);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
             min-height: 100vh;
-            padding: 20px 15px;
-        }
-
-        .header {
-            text-align: center;
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin: 20px 0 30px;
-            background: linear-gradient(90deg, #4cc9f0, #4361ee);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 2px 10px rgba(67, 97, 238, 0.2);
-        }
-
-        .search-container {
-            max-width: 600px;
-            margin: 0 auto 40px;
-            padding: 0 15px;
-        }
-
-        .search-box {
-            width: 100%;
-            padding: 16px 24px;
-            font-size: 18px;
-            border: none;
-            border-radius: 30px;
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            color: var(--light);
-            box-shadow: var(--shadow);
-            outline: none;
             transition: var(--transition);
-        }
-
-        .search-box::placeholder {
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        .search-box:focus {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(67, 97, 238, 0.3);
+            background-image: 
+                radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 20px;
-            padding: 0 15px;
+            padding: 40px 20px;
         }
 
-        .link-item {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(10px);
-            border-radius: var(--radius);
-            padding: 20px 10px;
-            transition: var(--transition);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        /* Header */
+        .header {
             text-align: center;
-            height: 120px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
         }
 
-        .link-item:hover {
-            background: rgba(255, 255, 255, 0.15);
-            transform: translateY(-5px) scale(1.03);
-            box-shadow: 0 8px 30px rgba(67, 97, 238, 0.3);
-            border-color: rgba(76, 201, 240, 0.3);
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
         }
 
-        .link-item a {
-            text-decoration: none;
-            color: var(--light);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        .header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Search */
+        .search-wrapper {
+            max-width: 640px;
+            margin: 0 auto 50px;
+            position: relative;
+        }
+
+        .search-box {
             width: 100%;
-            height: 100%;
+            padding: 18px 60px 18px 24px;
+            font-size: 16px;
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            color: var(--text);
+            outline: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1), var(--shadow);
+        }
+
+        .search-box::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
             justify-content: center;
+            transition: var(--transition);
         }
 
-        .link-icon {
-            width: 36px;
-            height: 36px;
-            margin-bottom: 12px;
-            object-fit: contain;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
         }
 
-        .link-text {
-            font-size: 15px;
-            text-align: center;
-            word-break: break-word;
-            max-width: 100%;
-            letter-spacing: 0.3px;
+        /* Search Engine Tabs */
+        .search-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
         }
 
-        .foot_marker {
+        .search-tab {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .search-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+        }
+
+        .search-tab:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
             position: fixed;
-            bottom: 0;
+            top: 20px;
+            right: 20px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.1);
+            border-color: var(--primary);
+        }
+
+        /* Categories */
+        .category {
+            margin-bottom: 50px;
+        }
+
+        .category-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-title i {
+            font-size: 1rem;
+            color: var(--primary);
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 16px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius);
+            padding: 24px 16px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
             left: 0;
             right: 0;
-            padding: 15px;
-            text-align: center;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card-icon img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .card-icon i {
+            font-size: 22px;
+        }
+
+        .card-text {
             font-size: 14px;
-            color: rgba(255, 255, 255, 0.6);
-            background: linear-gradient(to top, rgba(15, 52, 96, 0.8), transparent);
-            z-index: 999;
+            font-weight: 500;
+            color: var(--text);
+            position: relative;
+            z-index: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        /* 移除了foot_marker中a标签的样式，因为已不需要链接 */
-        
-        /* 动画效果 */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .card-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            position: relative;
+            z-index: 1;
         }
 
-        .container {
-            animation: fadeIn 0.6s ease-out;
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
         }
 
-        .link-item {
-            animation: fadeIn 0.4s ease-out;
+        .footer a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .card {
+            animation: fadeInUp 0.4s ease-out forwards;
             animation-fill-mode: both;
         }
 
-        .link-item:nth-child(1) { animation-delay: 0.1s; }
-        .link-item:nth-child(2) { animation-delay: 0.2s; }
-        .link-item:nth-child(3) { animation-delay: 0.3s; }
-        .link-item:nth-child(4) { animation-delay: 0.4s; }
-        .link-item:nth-child(5) { animation-delay: 0.5s; }
-        .link-item:nth-child(6) { animation-delay: 0.6s; }
-        .link-item:nth-child(7) { animation-delay: 0.7s; }
-        .link-item:nth-child(8) { animation-delay: 0.8s; }
-        /* 更多延迟可以继续添加 */
-
+        /* Responsive */
         @media (max-width: 768px) {
             .container {
-                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-                gap: 15px;
+                padding: 20px 15px;
             }
 
-            .header {
-                font-size: 1.8rem;
-                margin: 15px 0 20px;
+            .header h1 {
+                font-size: 2rem;
             }
 
-            .link-icon {
-                width: 30px;
-                height: 30px;
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 12px;
             }
 
-            .link-text {
+            .card {
+                padding: 18px 12px;
+            }
+
+            .card-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .card-icon i {
+                font-size: 18px;
+            }
+
+            .card-text {
                 font-size: 13px;
             }
+
+            .card-desc {
+                display: none;
+            }
+
+            .theme-toggle {
+                top: 15px;
+                right: 15px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
         }
     </style>
 </head>
 <body>
-    <div class="header">常用导航</div>
-    
-    <div class="search-container">
-        <form action="https://www.google.com/search" method="get" target="_blank">
-            <input class="search-box" type="text" name="q" placeholder="Google 搜索...">
-        </form>
-    </div>
-    
+    <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
     <div class="container">
-        <!-- 第一行 -->
-        <div class="link-item">
-            <a href="https://www.google.com" target="_blank">
-                <img class="link-icon" src="https://www.google.com/favicon.ico" alt="Google">
-                <span class="link-text">Google</span>
-            </a>
+        <header class="header">
+            <h1><i class="fas fa-compass"></i> 我的导航</h1>
+            <p>常用工具与资源一站式入口</p>
+        </header>
+
+        <div class="search-wrapper">
+            <div class="search-tabs">
+                <button class="search-tab active" data-search="google" onclick="switchSearch('google')">
+                    <i class="fab fa-google"></i> Google
+                </button>
+                <button class="search-tab" data-search="baidu" onclick="switchSearch('baidu')">
+                    <i class="fab fa-baidu"></i> 百度
+                </button>
+                <button class="search-tab" data-search="bing" onclick="switchSearch('bing')">
+                    <i class="fab fa-microsoft"></i> Bing
+                </button>
+                <button class="search-tab" data-search="duckduckgo" onclick="switchSearch('duckduckgo')">
+                    <i class="fab fa-dashcube"></i> DDG
+                </button>
+            </div>
+            <form id="searchForm" action="https://www.google.com/search" method="get" target="_blank">
+                <input class="search-box" type="text" name="q" placeholder="输入关键词搜索..." autocomplete="off">
+                <button type="submit" class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
         </div>
-        <div class="link-item">
-            <a href="https://www.baidu.com" target="_blank">
-                <img class="link-icon" src="https://www.baidu.com/favicon.ico" alt="Baidu">
-                <span class="link-text">Baidu</span>
-            </a>
+
+        <!-- 常用服务 -->
+        <div class="category">
+            <h2 class="category-title"><i class="fas fa-star"></i> 常用服务</h2>
+            <div class="grid">
+                <a class="card" href="https://www.google.com" target="_blank">
+                    <div class="card-icon"><img src="https://www.google.com/favicon.ico" alt="Google"></div>
+                    <div class="card-text">Google</div>
+                </a>
+                <a class="card" href="https://www.baidu.com" target="_blank">
+                    <div class="card-icon"><img src="https://www.baidu.com/favicon.ico" alt="Baidu"></div>
+                    <div class="card-text">百度</div>
+                </a>
+                <a class="card" href="https://www.youtube.com" target="_blank">
+                    <div class="card-icon"><img src="https://www.youtube.com/favicon.ico" alt="YouTube"></div>
+                    <div class="card-text">YouTube</div>
+                </a>
+                <a class="card" href="https://mail.google.com/mail/u/0/" target="_blank">
+                    <div class="card-icon"><img src="https://mail.google.com/favicon.ico" alt="Gmail"></div>
+                    <div class="card-text">Gmail</div>
+                </a>
+                <a class="card" href="https://github.com" target="_blank">
+                    <div class="card-icon"><img src="https://github.com/favicon.ico" alt="GitHub"></div>
+                    <div class="card-text">GitHub</div>
+                </a>
+                <a class="card" href="https://chat.openai.com" target="_blank">
+                    <div class="card-icon"><i class="fas fa-robot"></i></div>
+                    <div class="card-text">ChatGPT</div>
+                </a>
+            </div>
         </div>
-        <div class="link-item">
-            <a href="https://www.youtube.com" target="_blank">
-                <img class="link-icon" src="https://www.youtube.com/favicon.ico" alt="YouTube">
-                <span class="link-text">Youtube</span>
-            </a>
+
+        <!-- 开发工具 -->
+        <div class="category" style="animation-delay: 0.1s">
+            <h2 class="category-title"><i class="fas fa-code"></i> 开发工具</h2>
+            <div class="grid">
+                <a class="card" href="https://huggingface.co" target="_blank">
+                    <div class="card-icon"><img src="https://huggingface.co/favicon.ico" alt="Hugging Face"></div>
+                    <div class="card-text">HuggingFace</div>
+                    <div class="card-desc">AI模型库</div>
+                </a>
+                <a class="card" href="https://hoppscotch.io" target="_blank">
+                    <div class="card-icon"><i class="fas fa-flask"></i></div>
+                    <div class="card-text">Hoppscotch</div>
+                    <div class="card-desc">API测试</div>
+                </a>
+                <a class="card" href="https://dash.cloudflare.com" target="_blank">
+                    <div class="card-icon"><img src="https://www.cloudflare.com/favicon.ico" alt="Cloudflare"></div>
+                    <div class="card-text">Cloudflare</div>
+                </a>
+                <a class="card" href="https://ssh.eooce.com" target="_blank">
+                    <div class="card-icon"><i class="fas fa-terminal"></i></div>
+                    <div class="card-text">WebSSH</div>
+                    <div class="card-desc">在线终端</div>
+                </a>
+                <a class="card" href="https://filebox.nnuu.nyc.mn" target="_blank">
+                    <div class="card-icon"><i class="fas fa-box"></i></div>
+                    <div class="card-text">文件快递柜</div>
+                    <div class="card-desc">临时文件</div>
+                </a>
+                <a class="card" href="https://sublink.eooce.com" target="_blank">
+                    <div class="card-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <div class="card-text">订阅转换</div>
+                    <div class="card-desc">V2ray配置</div>
+                </a>
+            </div>
         </div>
-        <div class="link-item">
-            <a href="https://mail.google.com/mail/u/0/" target="_blank">
-                <img class="link-icon" src="https://mail.google.com/favicon.ico" alt="Gmail">
-                <span class="link-text">Gmail</span>
-            </a>
+
+        <!-- 网络检测 -->
+        <div class="category" style="animation-delay: 0.2s">
+            <h2 class="category-title"><i class="fas fa-network-wired"></i> 网络检测</h2>
+            <div class="grid">
+                <a class="card" href="https://ip.sb" target="_blank">
+                    <div class="card-icon"><i class="fas fa-globe"></i></div>
+                    <div class="card-text">IP查看</div>
+                    <div class="card-desc">查看公网IP</div>
+                </a>
+                <a class="card" href="https://www.itdog.cn" target="_blank">
+                    <div class="card-icon"><i class="fas fa-ping"></i></div>
+                    <div class="card-text">ITDOG</div>
+                    <div class="card-desc">在线Ping</div>
+                </a>
+                <a class="card" href="https://ping0.cc" target="_blank">
+                    <div class="card-icon"><i class="fas fa-server"></i></div>
+                    <div class="card-text">Ping0</div>
+                    <div class="card-desc">多端Ping</div>
+                </a>
+                <a class="card" href="https://ssss.nyc.mn" target="_blank">
+                    <div class="card-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <div class="card-text">哪吒面板</div>
+                    <div class="card-desc">服务器监控</div>
+                </a>
+                <a class="card" href="https://who.cx" target="_blank">
+                    <div class="card-icon"><i class="fas fa-user-secret"></i></div>
+                    <div class="card-text">WhoCX</div>
+                    <div class="card-desc">反查IP</div>
+                </a>
+            </div>
         </div>
-        <div class="link-item">
-            <a href="https://github.com" target="_blank">
-                <img class="link-icon" src="https://github.com/favicon.ico" alt="GitHub">
-                <span class="link-text">GitHub</span>
-            </a>
-        </div>
-        <div class="link-item">
-            <a href="https://ip.sb" target="_blank">
-                <img class="link-icon" src="https://ip.sb/favicon.ico" alt="IP SB">
-                <span class="link-text">ip.sb</span>
-            </a>
-        </div>
-        
-        <!-- 第二行 -->
-        <div class="link-item">
-            <a href="https://dash.cloudflare.com" target="_blank">
-                <img class="link-icon" src="https://www.cloudflare.com/favicon.ico" alt="Cloudflare">
-                <span class="link-text">Cloudflare</span>
-            </a>
-        </div>
-        <div class="link-item">
-            <a href="https://chat.openai.com" target="_blank">
-                <img class="link-icon" src="https://chat.openai.com/favicon.ico" alt="ChatGPT">
-                <span class="link-text">Chatgpt</span>
-            </a>
-        </div>
-        <div class="link-item">
-            <a href="https://huggingface.co" target="_blank">
-                <img class="link-icon" src="https://huggingface.co/favicon.ico" alt="Hugging Face">
-                <span class="link-text">Huggingface</span>
-            </a>
-        </div>
-        <div class="link-item">
-            <a href="https://www.itdog.cn" target="_blank">
-                <i class="fas fa-network-wired link-icon"></i>
-                <span class="link-text">ITDOG - 在线ping</span>
-            </a>
-        </div>
-        <div class="link-item">
-            <a href="https://ping0.cc" target="_blank">
-                <i class="fas fa-database link-icon"></i>
-                <span class="link-text">Ping0</span>
-            </a>
-        </div>
-        <div class="link-item">
-            <a href="#" target="_blank">
-                <i class="fas fa-fingerprint link-icon"></i>
-                <span class="link-text">浏览器指纹</span>
-            </a>
-        </div>
-        
-        <!-- 第三行 -->
-        <div class="link-item">
-            <a href="https://ssss.nyc.mn" target="_blank">
-                <i class="fas fa-tachometer-alt link-icon"></i>
-                <span class="link-text">nezha面板</span>
-            </a>
-        </div>
-        <div class="link-item">
-            <a href="https://hoppscotch.io" target="_blank">
-                <img class="link-icon" src="https://hoppscotch.io/favicon.ico" alt="Hoppscotch">
-                <span class="link-text">Api测试</span>
-            </a>
-        </div>
-        <div class="link-item">
-            <a href="https://who.cx" target="_blank">
-                <i class="fas fa-globe link-icon"></i>
-                <span class="link-text">who.cx</span>
-            </a>
-        </div>
-        <div class="link-item">
-            <a href="https://www.domcomp.com" target="_blank">
-                <i class="fas fa-tags link-icon"></i>
-                <span class="link-text">域名比价</span>
-            </a>
-        </div>
-        <div class="link-item">
-            <a href="https://www.nodeseek.com" target="_blank">
-                <i class="fas fa-server link-icon"></i>
-                <span class="link-text">NodeSeek</span>
-            </a>
-        </div>
-        <div class="link-item">
-            <a href="https://linux.do" target="_blank">
-                <i class="fab fa-linux link-icon"></i>
-                <span class="link-text">Linux do</span>
-            </a>
-        </div>
-        
-        <!-- 第四行 -->
-        <div class="link-item">
-            <a href="https://music.gvrander.eu.org" target="_blank">
-                <i class="fas fa-music link-icon"></i>
-                <span class="link-text">在线音乐</span>
-            </a>           
-        </div>
-        <div class="link-item">
-            <a href="https://www.freereceivesms.com" target="_blank">
-                <i class="fas fa-mobile-alt link-icon"></i>
-                <span class="link-text">免费接码</span>
-            </a> 
-        </div>
-        <div class="link-item">
-            <a href="https://sublink.eooce.com" target="_blank">
-                <i class="fas fa-exchange-alt link-icon"></i>
-                <span class="link-text">订阅转换</span>
-            </a> 
-        </div>
-        <div class="link-item">
-            <a href="https://ssh.eooce.com" target="_blank">
-                <i class="fas fa-terminal link-icon"></i>
-                <span class="link-text">webssh</span>
-            </a> 
-        </div>
-        <div class="link-item">
-            <a href="https://filebox.nnuu.nyc.mn" target="_blank">
-                <i class="fas fa-box link-icon"></i>
-                <span class="link-text">文件快递柜</span>
-            </a> 
-        </div>
-        <div class="link-item">
-            <a href="https://address.nnuu.nyc.mn" target="_blank">
-                <i class="fas fa-map-marker-alt link-icon"></i>
-                <span class="link-text">真实地址生成</span>
-            </a> 
+
+        <!-- 社区资源 -->
+        <div class="category" style="animation-delay: 0.3s">
+            <h2 class="category-title"><i class="fas fa-users"></i> 社区资源</h2>
+            <div class="grid">
+                <a class="card" href="https://www.domcomp.com" target="_blank">
+                    <div class="card-icon"><i class="fas fa-tags"></i></div>
+                    <div class="card-text">域名比价</div>
+                    <div class="card-desc">注册商价格对比</div>
+                </a>
+                <a class="card" href="https://www.nodeseek.com" target="_blank">
+                    <div class="card-icon"><i class="fas fa-server"></i></div>
+                    <div class="card-text">NodeSeek</div>
+                    <div class="card-desc">服务器论坛</div>
+                </a>
+                <a class="card" href="https://linux.do" target="_blank">
+                    <div class="card-icon"><i class="fab fa-linux"></i></div>
+                    <div class="card-text">LinuxDo</div>
+                    <div class="card-desc">Linux社区</div>
+                </a>
+                <a class="card" href="https://music.gvrander.eu.org" target="_blank">
+                    <div class="card-icon"><i class="fas fa-music"></i></div>
+                    <div class="card-text">在线音乐</div>
+                    <div class="card-desc">听歌</div>
+                </a>
+                <a class="card" href="https://www.freereceivesms.com" target="_blank">
+                    <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="card-text">免费接码</div>
+                    <div class="card-desc">虚拟号码</div>
+                </a>
+                <a class="card" href="https://address.nnuu.nyc.mn" target="_blank">
+                    <div class="card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="card-text">地址生成</div>
+                    <div class="card-desc">真实地址</div>
+                </a>
+            </div>
         </div>
     </div>
 
-    <div class="foot_marker">
-        Powered by eooce  <!-- 移除了a标签，仅保留文本 -->
-    </div>
+    <footer class="footer">
+        <p>Powered by <a href="https://github.com/hongli11/hongli11.github.io" target="_blank">hongli11</a> · 
+        基于 <a href="https://pages.github.com" target="_blank">GitHub Pages</a> 托管</p>
+    </footer>
 
     <script>
-        // 图标加载失败时显示默认图标
-        document.querySelectorAll('.link-item').forEach(item => {
-            const icon = item.querySelector('img.link-icon');
-            if (icon) {
-                icon.onerror = function() {
-                    this.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJDNi40NzcgMiAyIDYuNDc3IDIgMTJzNC40NzcgMTAgMTAgMTAgMTAtNC40NzcgMTAtMTBTMTcuNTIzIDIgMTIgMnptMCAyYzQuNDE4IDAgOCAzLjU4MiA4IDhzLTMuNTgyIDgtOCA4LTgtMy41ODItOC04IDMuNTgyLTggOC04eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==';
-                }
+        // 搜索引擎配置
+        const searchEngines = {
+            google: 'https://www.google.com/search',
+            baidu: 'https://www.baidu.com/s',
+            bing: 'https://cn.bing.com/search',
+            duckduckgo: 'https://duckduckgo.com/?q='
+        };
+
+        let currentSearch = 'google';
+
+        // 切换搜索引擎
+        function switchSearch(engine) {
+            currentSearch = engine;
+            document.getElementById('searchForm').action = searchEngines[engine];
+            
+            // 更新UI
+            document.querySelectorAll('.search-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`[data-search="${engine}"]`).classList.add('active');
+            
+            // 更新placeholder
+            const placeholders = {
+                google: '在Google中搜索...',
+                baidu: '百度搜索...',
+                bing: '在Bing中搜索...',
+                duckduckgo: '在DDG中搜索...'
+            };
+            document.querySelector('.search-box').placeholder = placeholders[engine];
+        }
+
+        // 键盘快捷键
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+                e.preventDefault();
+                document.querySelector('.search-box').focus();
             }
         });
 
-        // 平滑滚动效果
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
+        // 主题切换
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('themeIcon');
+            
+            if (body.getAttribute('data-theme') === 'light') {
+                body.removeAttribute('data-theme');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // 加载保存的主题
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.setAttribute('data-theme', 'light');
+                document.getElementById('themeIcon').classList.remove('fa-moon');
+                document.getElementById('themeIcon').classList.add('fa-sun');
+            }
+        })();
+
+        // 搜索框回车提交
+        document.querySelector('.search-box').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('searchForm').submit();
+            }
+        });
+
+        // 图片加载失败处理
+        document.querySelectorAll('.card-icon img').forEach(img => {
+            img.onerror = function() {
+                this.parentElement.innerHTML = '<i class="fas fa-link"></i>';
+            };
         });
     </script>
 </body>
